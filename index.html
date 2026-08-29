@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es-GT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grupo Final — Costos y precios para comercio minorista</title>
+<meta name="description" content="Portal educativo sobre estructura de costos, margen de contribución y punto de equilibrio para comercios minoristas. Contenido informativo, sin asesoría financiera personalizada.">
+<meta name="author" content="Eilyn Stefany Osorio Salas">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://grupofinal.blog/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "Grupo Final",
+  "url": "https://grupofinal.blog",
+  "email": "soporte@grupofinal.blog",
+  "telephone": "+502 2213 6276",
+  "founder": { "@type": "Person", "name": "Eilyn Stefany Osorio Salas" },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "21 Avenida 4-32, zona 11, segundo nivel, Local 231, Centro Comercial Miraflores",
+    "addressLocality": "Ciudad de Guatemala",
+    "postalCode": "01011",
+    "addressCountry": "GT"
+  }
+}
+</script>
+
+<style>
+:root{
+  --ink:#0A0E17;
+  --panel:#111827;
+  --panel-2:#161F33;
+  --line:#243149;
+  --text:#E8EDF7;
+  --muted:#8B9AB6;
+  --amber:#FFB020;
+  --cyan:#3DDCFF;
+  --ok:#4ADE80;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;background:var(--ink);color:var(--text);
+  font-family:var(--body);font-size:17px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(600px 400px at 12% -5%, rgba(255,176,32,.10), transparent 70%),
+    radial-gradient(700px 500px at 88% 8%, rgba(61,220,255,.08), transparent 70%);
+}
+.wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto;position:relative;z-index:1}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.02em;margin:0 0 .6em}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--amber);display:block;margin-bottom:14px;
+}
+.muted{color:var(--muted)}
+
+/* ---------- Barra superior ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,14,23,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:19px;color:var(--text)}
+.brand:hover{text-decoration:none}
+.brand .tag{
+  width:26px;height:26px;border-radius:6px;flex:none;
+  background:linear-gradient(140deg,var(--amber),#FF7A2F);
+  box-shadow:0 0 18px rgba(255,176,32,.4);
+  position:relative;
+}
+.brand .tag::after{content:"";position:absolute;top:6px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.nav a{
+  color:var(--muted);font-size:14.5px;font-weight:500;padding:8px 13px;border-radius:8px;
+  transition:color .2s,background .2s;
+}
+.nav a:hover{color:var(--text);background:var(--panel-2);text-decoration:none}
+
+/* ---------- Hero ---------- */
+.hero{padding:96px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.hero h1{font-size:clamp(38px,5.6vw,62px);font-weight:800}
+.hero h1 .hl{
+  background:linear-gradient(180deg,transparent 62%,rgba(255,176,32,.28) 62%);
+  padding:0 .08em;
+}
+.lede{font-size:19px;color:var(--muted);max-width:56ch;margin:0 0 28px}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.hero-meta b{display:block;color:var(--text);font-size:22px;font-weight:600;margin-bottom:2px}
+
+/* ---------- Calculadora ---------- */
+.calc{
+  background:linear-gradient(160deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);border-radius:18px;padding:26px;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.calc h2{font-size:19px;margin-bottom:4px}
+.calc .hint{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.field input{
+  width:100%;background:var(--ink);border:1px solid var(--line);border-radius:10px;
+  padding:11px 13px;color:var(--text);font-family:var(--mono);font-size:15px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.field input:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,176,32,.14);outline:none}
+.readout{border-top:1px dashed var(--line);margin-top:20px;padding-top:18px;display:grid;gap:12px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.row span{font-size:14px;color:var(--muted)}
+.row output{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--text)}
+.row.key output{font-size:27px;color:var(--amber)}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--cyan));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.calc .note{font-size:12px;color:var(--muted);margin:16px 0 0;line-height:1.55}
+
+/* ---------- Secciones ---------- */
+section{padding:76px 0;position:relative;z-index:1}
+.sec-head{max-width:60ch;margin-bottom:44px}
+.sec-head h2{font-size:clamp(27px,3.6vw,38px)}
+.sec-head p{color:var(--muted);margin:0}
+
+.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pillar{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;
+  transition:transform .25s,border-color .25s;
+}
+.pillar:hover{transform:translateY(-4px);border-color:rgba(255,176,32,.45)}
+.pillar .step{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--cyan);
+  text-transform:uppercase;display:block;margin-bottom:12px;
+}
+.pillar h3{font-size:20px}
+.pillar p{margin:0 0 14px;font-size:15.5px;color:var(--muted)}
+.pillar ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--muted)}
+.pillar li{margin-bottom:5px}
+
+/* ---------- Artículo ---------- */
+.article{max-width:74ch}
+.article h2{font-size:26px;margin-top:44px}
+.article h3{font-size:19px;margin-top:30px;color:var(--amber)}
+.article p{margin:0 0 18px}
+.article ul{padding-left:20px;margin:0 0 18px}
+.article li{margin-bottom:7px}
+.byline{
+  display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+  border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:26px 0 34px;
+  background:var(--panel);font-size:14px;color:var(--muted);
+}
+.avatar{
+  width:42px;height:42px;border-radius:50%;flex:none;
+  background:linear-gradient(140deg,var(--amber),#FF7A2F);
+  display:grid;place-items:center;font-family:var(--display);font-weight:800;color:var(--ink);
+}
+.byline b{color:var(--text)}
+.callout{
+  border-left:3px solid var(--cyan);background:rgba(61,220,255,.06);
+  padding:16px 20px;border-radius:0 12px 12px 0;margin:26px 0;font-size:15.5px;
+}
+
+/* ---------- Políticas ---------- */
+.policies{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.policy{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.policy h3{font-size:17px}
+.policy p{font-size:14.5px;color:var(--muted);margin:0 0 12px}
+.policy ul{font-size:14px;color:var(--muted);padding-left:18px;margin:0}
+
+.disclaimer{
+  border:1px solid rgba(255,176,32,.4);background:rgba(255,176,32,.05);
+  border-radius:16px;padding:28px;
+}
+.disclaimer h2{font-size:22px;color:var(--amber)}
+.disclaimer p{font-size:15.5px;margin:0 0 14px}
+.disclaimer ul{font-size:15px;color:var(--muted);padding-left:20px;margin:0 0 14px}
+
+/* ---------- Contacto / Footer ---------- */
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font-size:16px;margin-bottom:14px}
+.data{display:grid;gap:12px;font-size:15px}
+.data div{display:grid;gap:2px}
+.data dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.data dd{margin:0;color:var(--text)}
+
+footer{border-top:1px solid var(--line);padding:44px 0 60px;font-size:14px;color:var(--muted);position:relative;z-index:1}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.foot-links a{color:var(--muted)}
+.foot-links a:hover{color:var(--amber)}
+
+/* ---------- Aviso de cookies ---------- */
+.cookiebar{
+  position:fixed;left:16px;right:16px;bottom:16px;z-index:80;
+  background:var(--panel-2);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 20px 50px rgba(0,0,0,.6);max-width:760px;margin-inline:auto;
+  font-size:14px;
+}
+.cookiebar p{margin:0;flex:1 1 320px;color:var(--muted)}
+.btn{
+  font-family:var(--body);font-size:14px;font-weight:600;cursor:pointer;
+  padding:9px 16px;border-radius:9px;border:1px solid var(--line);
+  background:transparent;color:var(--text);transition:background .2s,border-color .2s;
+}
+.btn:hover{border-color:var(--amber)}
+.btn.primary{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.btn.primary:hover{background:#FFC14D}
+
+/* ---------- Animaciones ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.rise{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+.rise:nth-child(2){animation-delay:.09s}
+.rise:nth-child(3){animation-delay:.18s}
+.rise:nth-child(4){animation-delay:.27s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+@media (max-width:900px){
+  .hero-grid,.pillars,.policies,.contact-grid{grid-template-columns:1fr}
+  .hero{padding:60px 0 48px}
+  section{padding:56px 0}
+  .nav{width:100%;margin-left:0;order:3}
+  .topbar .wrap{height:auto;padding:12px 0;flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .rise{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="tag"></span>Grupo Final</a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#articulos">Artículos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#politicas">Políticas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow rise">Portal educativo · Costos y precios en comercio minorista</span>
+      <h1 class="rise">Estructura de costos y <span class="hl">fijación de precios</span> en el comercio minorista</h1>
+      <p class="lede rise">Material de estudio sobre control de egresos operativos, margen de contribución y punto de equilibrio. El precio de venta de un comercio minorista no se define por comparación con la competencia, sino por la relación entre costo variable unitario, gastos fijos del período y rotación real del inventario. Aquí explicamos cómo se calcula y cómo se interpreta.</p>
+      <div class="hero-meta rise">
+        <div><b>4</b>pilares de aprendizaje</div>
+        <div><b>0</b>servicios financieros ofrecidos</div>
+        <div><b>GT</b>enfoque regional</div>
+      </div>
+    </div>
+
+    <!-- ===== ELEMENTO INTERACTIVO: calculadora ===== -->
+    <div class="calc rise" id="calculadora">
+      <h2>Calculadora de margen y punto de equilibrio</h2>
+      <p class="hint">Herramienta de práctica. Los datos se procesan en tu navegador; no se envían ni almacenan.</p>
+
+      <div class="field">
+        <label for="pv">Precio de venta unitario (Q)</label>
+        <input id="pv" type="number" inputmode="decimal" min="0" step="0.01" value="120">
+      </div>
+      <div class="field">
+        <label for="cv">Costo variable unitario (Q) — compra, empaque, comisión</label>
+        <input id="cv" type="number" inputmode="decimal" min="0" step="0.01" value="78">
+      </div>
+      <div class="field">
+        <label for="cf">Costos fijos mensuales (Q) — renta, salarios, servicios</label>
+        <input id="cf" type="number" inputmode="decimal" min="0" step="0.01" value="14500">
+      </div>
+
+      <div class="readout">
+        <div class="row"><span>Margen de contribución unitario</span><output id="mc">Q 42.00</output></div>
+        <div class="row"><span>Margen sobre precio de venta</span><output id="mp">35.0 %</output></div>
+        <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+        <div class="row key"><span>Punto de equilibrio</span><output id="pe">346 uds</output></div>
+        <div class="row"><span>Ventas necesarias para cubrir costos</span><output id="pq">Q 41,520</output></div>
+      </div>
+
+      <p class="note">Fórmulas aplicadas: margen de contribución = precio de venta − costo variable. Punto de equilibrio en unidades = costos fijos ÷ margen de contribución. Es un ejercicio didáctico y no sustituye el registro contable de tu negocio ni la revisión de un contador colegiado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PILARES ================= -->
+<section id="articulos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Contenido principal</span>
+      <h2>Cuatro pilares de análisis para un comercio minorista</h2>
+      <p>El orden importa: no se puede fijar un precio sin conocer el costo, ni evaluar la liquidez sin haber separado antes las cuentas del negocio de las personales.</p>
+    </div>
+
+    <div class="pillars">
+      <article class="pillar reveal">
+        <span class="step">Pilar 1 · Base del cálculo</span>
+        <h3>Gestión del flujo de caja y control de egresos operativos</h3>
+        <p>El flujo de caja registra entradas y salidas efectivas de dinero en un período, sin importar cuándo se emitió la factura. Un comercio puede ser rentable en el estado de resultados y quedarse sin efectivo el mismo mes.</p>
+        <ul>
+          <li>Clasificación de egresos: fijos, variables y discrecionales</li>
+          <li>Diferencia entre utilidad contable y saldo disponible</li>
+          <li>Registro de compras a crédito y su vencimiento</li>
+          <li>Costos ocultos: merma, devoluciones, comisiones de tarjeta</li>
+        </ul>
+      </article>
+
+      <article class="pillar reveal">
+        <span class="step">Pilar 2 · Decisión de precio</span>
+        <h3>Punto de equilibrio y margen de contribución real</h3>
+        <p>El margen de contribución es lo que queda de cada venta después de cubrir el costo variable de ese producto. Es la cifra que financia los costos fijos; el margen bruto promedio del negocio suele ocultar líneas de producto que pierden dinero.</p>
+        <ul>
+          <li>Cálculo del margen por línea, no por promedio general</li>
+          <li>Punto de equilibrio en unidades y en valor monetario</li>
+          <li>Efecto de los descuentos sobre el margen unitario</li>
+          <li>Revisión del precio ante variaciones del costo de compra</li>
+        </ul>
+      </article>
+
+      <article class="pillar reveal">
+        <span class="step">Pilar 3 · Ordenamiento</span>
+        <h3>Separación entre finanzas del negocio y finanzas personales</h3>
+        <p>Cuando la caja del comercio financia gastos del hogar, los indicadores dejan de ser interpretables. La separación es una condición previa a cualquier diagnóstico, no una recomendación de estilo.</p>
+        <ul>
+          <li>Asignación de un sueldo fijo al propietario como costo</li>
+          <li>Cuentas bancarias y medios de cobro diferenciados</li>
+          <li>Registro de retiros del propietario como partida aparte</li>
+          <li>Documentación de aportes de capital del titular</li>
+        </ul>
+      </article>
+
+      <article class="pillar reveal">
+        <span class="step">Pilar 4 · Prevención</span>
+        <h3>Modelos de contingencia y mitigación del riesgo de liquidez</h3>
+        <p>El riesgo de liquidez es la posibilidad de no poder cubrir obligaciones de corto plazo aunque el negocio tenga inventario o cuentas por cobrar. Se anticipa con proyecciones, no con reacciones.</p>
+        <ul>
+          <li>Proyección semanal de caja a 8 y 13 semanas</li>
+          <li>Fondo de reserva expresado en semanas de costo fijo</li>
+          <li>Escenarios de caída de ventas del 20 %, 30 % y 40 %</li>
+          <li>Concentración de proveedores y plazos de pago</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ARTÍCULO ================= -->
+<section>
+  <div class="wrap">
+    <article class="article reveal">
+      <span class="eyebrow">Artículo de análisis</span>
+      <h2 style="font-size:clamp(27px,3.6vw,38px);margin-top:0">Análisis de liquidez: metodología para diagnosticar la salud financiera de un pequeño negocio</h2>
+
+      <div class="byline">
+        <span class="avatar" aria-hidden="true">E</span>
+        <div>
+          <b>Eilyn Stefany Osorio Salas</b> — editora responsable de Grupo Final<br>
+          Publicado el 12 de agosto de 2026 · Actualizado el 26 de agosto de 2026 · Lectura estimada: 7 minutos
+        </div>
+      </div>
+
+      <p>La liquidez es la capacidad de un negocio para cubrir sus obligaciones de corto plazo con los recursos que puede convertir en efectivo dentro de ese mismo horizonte. En un comercio minorista, donde el inventario representa la mayor parte del activo y buena parte de las ventas se cobra al contado, el diagnóstico de liquidez suele ser más revelador que el estado de resultados. Este artículo describe una metodología de análisis y las variables de control que la sostienen.</p>
+
+      <h2>Qué mide realmente la liquidez y qué no mide</h2>
+
+      <p>Un error frecuente consiste en tratar la liquidez y la rentabilidad como sinónimos. Son dimensiones distintas y pueden moverse en direcciones opuestas. Un comercio que crece en ventas y compra inventario adicional para sostener ese crecimiento puede registrar utilidades crecientes mientras su disponibilidad de efectivo se deteriora mes a mes.</p>
+
+      <h3>Liquidez frente a rentabilidad</h3>
+
+      <p>La rentabilidad responde a la pregunta de si la operación genera excedente en un período. La liquidez responde a si ese excedente está disponible cuando vencen las obligaciones. La utilidad contable se calcula por devengo, es decir, se reconoce cuando se produce el hecho económico; el efectivo se mueve cuando se cobra o se paga. La distancia entre ambos momentos es el origen de la mayoría de las crisis de caja en negocios pequeños que, en apariencia, iban bien.</p>
+
+      <h2>Variables de control del diagnóstico</h2>
+
+      <h3>Razón corriente y prueba ácida</h3>
+
+      <p>La razón corriente divide el activo corriente entre el pasivo corriente. Un resultado inferior a 1 indica que las obligaciones de corto plazo superan los recursos disponibles para atenderlas. La prueba ácida repite el cálculo excluyendo el inventario, y en comercio minorista es el indicador más honesto: el inventario figura en libros a su costo, pero solo se convierte en efectivo si efectivamente se vende, y la mercancía de baja rotación rara vez se liquida a valor de libros.</p>
+
+      <h3>Ciclo de conversión de efectivo</h3>
+
+      <p>El ciclo de conversión de efectivo mide cuántos días transcurren entre el pago a proveedores y el cobro al cliente. Se calcula sumando los días de inventario y los días de cuentas por cobrar, y restando los días de cuentas por pagar. Un ciclo negativo, típico de comercios que venden al contado y compran a crédito, significa que el proveedor financia la operación. Un ciclo largo y creciente es una señal de alerta anterior a cualquier problema visible en la caja.</p>
+
+      <h3>Rotación de inventario</h3>
+
+      <p>La rotación indica cuántas veces se vende y se repone el inventario en un período. Debe calcularse por categoría y no de forma agregada: el promedio general del comercio suele estar sostenido por dos o tres líneas de alta rotación que enmascaran mercancía inmovilizada durante meses. Ese inventario detenido es capital de trabajo comprometido que no está disponible para pagar obligaciones.</p>
+
+      <h2>Metodología de diagnóstico en cuatro pasos</h2>
+
+      <ul>
+        <li><b>Paso 1. Depurar la información.</b> Antes de calcular nada, separar los movimientos personales del propietario de los del negocio y asignarle un sueldo fijo dentro de los costos. Sin esta depuración, todos los indicadores posteriores quedan distorsionados.</li>
+        <li><b>Paso 2. Construir el flujo de caja histórico.</b> Reconstruir entradas y salidas efectivas de los últimos seis a doce meses, con periodicidad semanal o quincenal. La periodicidad mensual promedia y esconde las tensiones dentro del mes.</li>
+        <li><b>Paso 3. Calcular los indicadores.</b> Razón corriente, prueba ácida, ciclo de conversión de efectivo y rotación por categoría, comparados contra el mismo período del año anterior y no contra un valor teórico ideal.</li>
+        <li><b>Paso 4. Proyectar escenarios.</b> Modelar el flujo de las próximas ocho a trece semanas bajo tres supuestos de ventas: sostenidas, con caída del 20 % y con caída del 40 %. El objetivo es identificar la semana en la que el saldo se vuelve negativo en cada escenario.</li>
+      </ul>
+
+      <div class="callout">
+        Un indicador aislado no diagnostica nada. La lectura útil surge de la comparación de la misma variable consigo misma a lo largo del tiempo y de la coherencia entre los cuatro indicadores. Una prueba ácida que mejora mientras la rotación cae suele significar que se dejó de reponer inventario, no que la situación mejoró.
+      </div>
+
+      <h2>Errores frecuentes en la interpretación</h2>
+
+      <p>El primero es adoptar referencias de otros sectores. La razón corriente de 2 que se cita como saludable proviene de literatura industrial y no describe bien a un minorista con ventas al contado. El segundo es confundir crecimiento con solidez: un aumento acelerado de ventas incrementa la necesidad de capital de trabajo y puede agotar la caja. El tercero es evaluar la mercancía inmovilizada a su costo de compra en lugar de a su valor de realización estimado.</p>
+
+      <h2>Buenas prácticas para la toma de decisiones contables</h2>
+
+      <p>Mantener un único libro de registro y conciliarlo con los estados de cuenta bancarios al menos una vez por semana. Documentar cada retiro del propietario como partida identificable. Registrar la merma y las devoluciones como costo del período, no como ajuste de inventario sin contrapartida. Definir un fondo de reserva expresado en semanas de costo fijo cubierto, que es una unidad más útil que un monto absoluto porque se ajusta sola cuando la estructura de costos cambia. Y revisar la estructura de precios cada vez que el costo de compra varíe más de un umbral definido de antemano, en lugar de hacerlo de forma reactiva.</p>
+
+      <h2>Limitaciones de este análisis</h2>
+
+      <p>Esta metodología es un marco general de estudio. No considera la situación fiscal particular de cada contribuyente, las obligaciones laborales aplicables, ni las condiciones específicas de financiamiento de cada negocio. Cualquier decisión contable, tributaria o de endeudamiento debe consultarse con un contador público colegiado o un profesional debidamente autorizado en la jurisdicción correspondiente. Grupo Final publica material educativo y no evalúa casos particulares.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= NOSOTROS ================= -->
+<section id="nosotros">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Nosotros</span>
+      <h2>Quiénes editamos este portal</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="card reveal">
+        <h3>Sobre Grupo Final</h3>
+        <p class="muted" style="margin:0 0 12px">Grupo Final es un portal editorial independiente dedicado a la divulgación de conceptos de costos, precios y control financiero aplicados al comercio minorista de Guatemala y Centroamérica. Publicamos material de estudio redactado en lenguaje claro, con las fórmulas y los supuestos explícitos, para que el lector pueda replicar los cálculos con los datos de su propia operación.</p>
+        <p class="muted" style="margin:0">El proyecto se sostiene con publicidad display de terceros. La publicidad no condiciona el contenido editorial y los espacios publicitarios están señalizados como tales.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Responsable editorial</h3>
+        <p class="muted" style="margin:0 0 12px"><b style="color:var(--text)">Eilyn Stefany Osorio Salas</b> es la titular y responsable editorial del sitio. Revisa y aprueba cada publicación antes de su salida, y es el punto de contacto para correcciones, derechos de réplica y solicitudes de rectificación.</p>
+        <p class="muted" style="margin:0">Política de correcciones: si detectas un error de cálculo, de dato o de concepto en cualquier artículo, escríbenos a <a href="mailto:soporte@grupofinal.blog">soporte@grupofinal.blog</a>. Las correcciones se publican con nota al pie y fecha de actualización visible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POLÍTICAS ================= -->
+<section id="politicas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Transparencia</span>
+      <h2>Políticas del sitio</h2>
+      <p>Resumen de cada documento. Publica cada uno también como página independiente con su propia URL.</p>
+    </div>
+
+    <div class="policies" style="margin-bottom:26px">
+      <div class="policy reveal" id="privacidad">
+        <h3>Política de Privacidad</h3>
+        <p>Describe qué datos se recogen, con qué finalidad y durante cuánto tiempo se conservan.</p>
+        <ul>
+          <li>Datos de navegación recogidos mediante cookies propias y de terceros</li>
+          <li>Uso de proveedores publicitarios y de analítica, incluida Google</li>
+          <li>Base legal del tratamiento y plazos de conservación</li>
+          <li>Derechos de acceso, rectificación, supresión y oposición</li>
+          <li>Canal de ejercicio de derechos: soporte@grupofinal.blog</li>
+        </ul>
+      </div>
+      <div class="policy reveal" id="terminos">
+        <h3>Términos y Condiciones</h3>
+        <p>Regulan el acceso y uso del sitio y el alcance de la información publicada.</p>
+        <ul>
+          <li>Objeto exclusivamente informativo y educativo del portal</li>
+          <li>Propiedad intelectual de textos, cálculos y materiales</li>
+          <li>Condiciones de uso de la calculadora incluida en el sitio</li>
+          <li>Limitación de responsabilidad por decisiones del usuario</li>
+          <li>Legislación aplicable: República de Guatemala</li>
+        </ul>
+      </div>
+      <div class="policy reveal" id="cookies">
+        <h3>Política de Cookies</h3>
+        <p>Detalla las categorías de cookies utilizadas y cómo revocar el consentimiento.</p>
+        <ul>
+          <li>Cookies técnicas necesarias para el funcionamiento</li>
+          <li>Cookies de medición de audiencia</li>
+          <li>Cookies publicitarias de terceros y personalización de anuncios</li>
+          <li>Instrucciones para retirar o modificar el consentimiento</li>
+          <li>Enlace a las políticas de los proveedores externos</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="disclaimer reveal" id="descargo">
+      <h2>Descargo de responsabilidad</h2>
+      <p><b>grupofinal.blog</b>, portal dirigido por <b>Eilyn Stefany Osorio Salas</b>, es un medio exclusivamente informativo, educativo e instructivo. Todo el contenido publicado tiene finalidad divulgativa y de estudio.</p>
+      <p>De forma expresa se hace constar que grupofinal.blog <b>no presta ni ofrece</b>:</p>
+      <ul>
+        <li>Servicios de intermediación financiera de ninguna clase.</li>
+        <li>Captación, recepción, administración ni custodia de fondos del público.</li>
+        <li>Asesoría de inversión personalizada ni recomendaciones de compra o venta de instrumentos financieros.</li>
+        <li>Concesión, gestión, tramitación ni originación de créditos o préstamos.</li>
+        <li>Servicios de contabilidad, auditoría, representación fiscal o consultoría profesional individualizada.</li>
+      </ul>
+      <p>Este sitio no está autorizado ni supervisado como entidad financiera y no mantiene relación contractual con ninguna institución bancaria. La información publicada es de carácter general, no considera la situación particular de ningún lector y no constituye asesoramiento profesional. Las herramientas de cálculo disponibles son ejercicios didácticos que operan localmente en el navegador del usuario.</p>
+      <p style="margin:0">Antes de tomar cualquier decisión financiera, contable, tributaria o de endeudamiento, consulta a un contador público colegiado o a un profesional autorizado en tu jurisdicción. El usuario asume la responsabilidad íntegra por el uso que dé a la información publicada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section id="contacto">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Contacto</span>
+      <h2>Datos del responsable del sitio</h2>
+      <p>Atendemos consultas editoriales, correcciones y solicitudes sobre datos personales.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="card reveal">
+        <h3>Identificación</h3>
+        <dl class="data">
+          <div><dt>Sitio web</dt><dd>Grupo Final</dd></div>
+          <div><dt>Titular</dt><dd>Eilyn Stefany Osorio Salas</dd></div>
+          <div><dt>Dominio</dt><dd><a href="https://grupofinal.blog">grupofinal.blog</a></dd></div>
+        </dl>
+      </div>
+      <div class="card reveal">
+        <h3>Canales de atención</h3>
+        <dl class="data">
+          <div><dt>Correo de soporte</dt><dd><a href="mailto:soporte@grupofinal.blog">soporte@grupofinal.blog</a></dd></div>
+          <div><dt>Teléfono</dt><dd><a href="tel:+50222136276">+502 2213 6276</a></dd></div>
+          <div><dt>Dirección comercial</dt><dd>21 Avenida 4-32, zona 11, segundo nivel, Local 231<br>Centro Comercial Miraflores<br>Ciudad de Guatemala, 01011, Guatemala</dd></div>
+          <div><dt>Horario de respuesta</dt><dd>Lunes a viernes, 9:00 a 17:00 (GMT-6)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="#privacidad">Política de Privacidad</a>
+      <a href="#terminos">Términos y Condiciones</a>
+      <a href="#descargo">Descargo de Responsabilidad</a>
+      <a href="#cookies">Política de Cookies</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <p style="margin:0 0 8px"><b style="color:var(--text)">Grupo Final</b> — Titular: Eilyn Stefany Osorio Salas · grupofinal.blog<br>
+    21 Avenida 4-32, zona 11, segundo nivel, Local 231, Centro Comercial Miraflores, Ciudad de Guatemala, 01011, Guatemala<br>
+    soporte@grupofinal.blog · +502 2213 6276</p>
+    <p style="margin:0">Portal informativo y educativo. No presta servicios de intermediación financiera, captación de dinero, asesoría de inversión personalizada ni concesión de créditos.<br>
+    © <span id="anio">2026</span> Grupo Final. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<div class="cookiebar" id="cookiebar" role="region" aria-label="Aviso de cookies">
+  <p>Usamos cookies técnicas y, si lo aceptas, cookies de medición y publicidad de terceros. Consulta la <a href="#cookies">Política de Cookies</a>.</p>
+  <button class="btn" id="ckRechazar">Rechazar</button>
+  <button class="btn primary" id="ckAceptar">Aceptar</button>
+</div>
+
+<script>
+(function(){
+  document.getElementById('anio').textContent = new Date().getFullYear();
+
+  /* --- Calculadora de margen y punto de equilibrio --- */
+  var pv=document.getElementById('pv'), cv=document.getElementById('cv'), cf=document.getElementById('cf');
+  var mc=document.getElementById('mc'), mp=document.getElementById('mp'), pe=document.getElementById('pe'),
+      pq=document.getElementById('pq'), bar=document.getElementById('barfill');
+
+  function q(n){ return 'Q ' + n.toLocaleString('es-GT',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+  function calcular(){
+    var p=parseFloat(pv.value)||0, c=parseFloat(cv.value)||0, f=parseFloat(cf.value)||0;
+    var margen = p - c;
+    mc.textContent = q(margen);
+
+    var pct = p > 0 ? (margen/p)*100 : 0;
+    mp.textContent = pct.toFixed(1) + ' %';
+    bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+
+    if (margen <= 0){
+      pe.textContent = 'No alcanzable';
+      pq.textContent = 'Revisa el precio';
+      return;
+    }
+    var uds = Math.ceil(f / margen);
+    pe.textContent = uds.toLocaleString('es-GT') + ' uds';
+    pq.textContent = q(uds * p);
+  }
+  [pv,cv,cf].forEach(function(el){ el.addEventListener('input', calcular); });
+  calcular();
+
+  /* --- Revelado al hacer scroll --- */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* --- Aviso de cookies (demostrativo) --- */
+  var bar2 = document.getElementById('cookiebar');
+  function cerrar(){ bar2.style.display='none'; }
+  document.getElementById('ckAceptar').addEventListener('click', cerrar);
+  document.getElementById('ckRechazar').addEventListener('click', cerrar);
+})();
+</script>
+</body>
+</html>
